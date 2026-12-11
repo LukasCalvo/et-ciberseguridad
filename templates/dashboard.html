@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+    <h1 class="mt-5">Welcome, user {{ user_id }}!</h1>
+    <form action="{{ url_for('submit_comment') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-group">
+            <label for="comment">Comment</label>
+            <textarea class="form-control" id="comment" name="comment" rows="3" maxlength="1000"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Comment</button>
+    </form>
+    <h2 class="mt-5">Your Comments</h2>
+    <ul class="list-group">
+        {# Autoescape de Jinja: el HTML del comentario se muestra como texto #}
+        {% for comment in comments %}
+            <li class="list-group-item">{{ comment['comment'] }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

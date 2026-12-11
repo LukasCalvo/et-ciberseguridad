@@ -1,0 +1,15 @@
+name: eft-flask
+
+services:
+  app:
+    image: eft-flask:local
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      FLASK_SECRET_KEY: "clave-demo-cambiar"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
