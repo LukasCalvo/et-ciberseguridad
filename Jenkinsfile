@@ -32,7 +32,7 @@ pipeline {
 
         stage('Analyze') {
             steps {
-                sh 'docker run --rm eft-flask:local python -m py_compile app_seguro.py create_db_seguro.py'
+                sh 'docker run --rm eft-flask:local python -X pycache_prefix=/tmp/eft-pycache -m py_compile app_seguro.py create_db_seguro.py'
             }
         }
 
