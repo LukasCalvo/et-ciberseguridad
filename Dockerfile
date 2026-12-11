@@ -1,5 +1,5 @@
 # Imagen minima para la version segura de la aplicacion.
-FROM python:3.12-slim
+FROM python:3.13-slim
 WORKDIR /app
 
 # Usuario sin privilegios (defensa en profundidad: no correr como root).
